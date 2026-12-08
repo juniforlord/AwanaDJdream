@@ -31,11 +31,13 @@ header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px so
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{flex:1;display:flex;flex-direction:column;align-items:center;padding:18px max(4vw,12px) 24px;gap:14px}
 .wrap{width:100%;max-width:680px;display:flex;flex-direction:column;gap:14px}
-h1{font-size:19px;line-height:1.4;margin:0;text-wrap:balance;word-break:keep-all}
-h1 small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-bottom:2px}
+h2{font-size:clamp(24px,6.4vw,31px);line-height:1.35;margin:0;color:var(--acc);text-wrap:balance;word-break:keep-all}
+h2 small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-bottom:6px}
+.qa{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding-top:18px}
+.qa .num{flex:none}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px 22px;box-shadow:0 1px 0 var(--line),0 12px 28px -18px rgba(0,0,0,.35);cursor:pointer;min-height:340px;display:flex;flex-direction:column;gap:18px;user-select:none;-webkit-tap-highlight-color:transparent}
 .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--acc);font-weight:700;font-size:17px}
-.ans{font-size:clamp(21px,5vw,26px);line-height:1.45;font-weight:700;margin:0;text-wrap:pretty;word-break:keep-all}
+.ans{font-size:clamp(20px,5vw,25px);line-height:1.45;font-weight:700;margin:0;text-wrap:pretty;word-break:keep-all}
 .verses{display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--line);padding-top:16px;margin-top:auto}
 .v .ref{display:inline-block;font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px}
 .v p{margin:0;font-family:"Gowun Batang",serif;font-size:18px;line-height:1.75;word-break:keep-all}
@@ -64,7 +66,6 @@ h1 small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-b
 </header>
 <main>
   <div class="wrap">
-    <h1 id="title"></h1>
     <div class="card hide" id="card" role="button" tabindex="0" aria-label="카드를 눌러 말씀 보기"></div>
     <div class="nav">
       <button id="prev">‹ 이전</button>
@@ -247,12 +248,11 @@ function renderMenus(){
 }
 function render(anim){
   const [qt,list]=BOOKS[st.b].qs[st.q];
-  $('title').innerHTML=`<small>${BOOKS[st.b].label} · Q${st.q+1}</small>${esc(qt)}`;
   const p=list[st.i].split('|');let vs='';
   for(let k=1;k<p.length;k+=2)vs+=`<div class="v"><span class="ref">${esc(p[k])}</span><p>${esc(p[k+1])}</p></div>`;
   const c=$('card');
   c.className='card'+(st.always?'':' hide')+(anim?' in':'');
-  c.innerHTML=`<span class="num">${st.i+1}</span><p class="ans">${esc(p[0])}</p><div class="hint">눌러서 출처와 말씀 보기</div><div class="verses">${vs}</div>`;
+  c.innerHTML=`<h2><small>${BOOKS[st.b].label} · Q${st.q+1}</small>${esc(qt)}</h2><div class="qa"><span class="num">${st.i+1}</span><p class="ans">${esc(p[0])}</p></div><div class="hint">눌러서 출처와 말씀 보기</div><div class="verses">${vs}</div>`;
   $('dots').innerHTML=list.map((_,i)=>`<i class="${i===st.i?'on':''}"></i>`).join('');
   $('count').textContent=`${st.i+1} / ${list.length}`;
   $('prev').disabled=st.i===0&&st.q===0;
