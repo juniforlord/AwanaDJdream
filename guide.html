@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>암송 카드 사용 안내</title>
+<meta name="claude:search" content="어와나 암송 카드 웹앱을 처음 받는 사람을 위한 설치 안내문입니다. 링크를 열고 아이폰과 갤럭시 홈 화면에 아이콘으로 추가하는 방법, 카드 사용법, 자주 묻는 질문을 단계별로 보여 줍니다. 단체 대화방에 링크로 나눠 주는 안내 페이지입니다.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="암송 카드">
+<meta name="theme-color" content="#2d6a55">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, plain steps for parents who have never used a web app
+   IDEA: the handout a teacher tapes to the classroom door
+   PICTURE: two phone panels side by side, numbered steps inside each
+   COLOUR and TYPE: the app's own warm paper and deep green, gold step numbers; Noto Sans KR
+   LAYOUT: link box first, then iPhone | Galaxy columns, then use and FAQ; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe6,#141917);--card:light-dark(#fffdf8,#1e2522);--ink:light-dark(#1d2a26,#e8eee9);
+--mute:light-dark(#5d6a64,#9aa8a1);--line:light-dark(#ddd6c8,#2f3935);--acc:light-dark(#2d6a55,#7cc4a6);
+--accInk:light-dark(#fff,#0f1513);--gold:light-dark(#9a6b12,#e0b45a);--soft:light-dark(#e6efe9,#23302b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1080px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 10px;color:var(--acc);text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 10px}
+.lead{font-size:18px;color:var(--mute);max-width:640px}
+.link{margin-top:20px;background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.link b{display:block;font-size:14px;color:var(--mute);font-weight:400}
+.link a{font-size:clamp(16px,4.2vw,20px);font-weight:700;color:var(--acc);overflow-wrap:anywhere}
+.copy{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:var(--accInk);cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.pts li{background:var(--soft);border-radius:999px;padding:6px 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px}
+.phone h2{display:flex;align-items:center;gap:10px}
+.phone h2 span{font-size:14px;font-weight:400;color:var(--mute)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;display:grid;place-items:center;font-size:16px}
+ol.steps li:last-child{padding-bottom:0}
+.k{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+.sub{font-size:15px;color:var(--mute)}
+.tip{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.use div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;min-height:52px;display:flex;align-items:center}
+details p{padding-bottom:12px}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.copy{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>암송 카드 사용 안내</h1>
+  <p class="lead">어와나 어드벤처·챌린지 교재의 주제 질문과 암송 말씀을 카드로 넘겨 보며 외우는 앱이에요. 앱스토어 설치 없이 링크 하나로 쓰고, 홈 화면에 아이콘으로 추가하면 앱처럼 바로 열 수 있어요.</p>
+  <div class="link">
+    <div><b>앱 주소</b><a id="url" href="https://juniforlord.github.io/AwanaDJdream/">https://juniforlord.github.io/AwanaDJdream/</a></div>
+    <button class="copy" id="copy">주소 복사</button>
+  </div>
+  <ul class="pts"><li>무료</li><li>회원가입·로그인 없음</li><li>설치할 앱 없음</li><li>인터넷 연결 필요</li></ul>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="grid">
+    <article class="phone">
+      <h2>아이폰 <span>Safari 사용</span></h2>
+      <ol class="steps">
+        <li><h3>링크 열기</h3><p>카카오톡이나 문자로 받은 앱 주소를 눌러요.</p>
+          <p class="sub">카카오톡 안에서 열렸다면 화면 아래 오른쪽 <span class="k">공유</span> 또는 <span class="k">⋯</span> 를 눌러 <b>Safari로 열기</b>를 골라요.</p></li>
+        <li><h3>공유 버튼 누르기</h3><p>Safari 화면 아래의 <span class="k">공유 ⬆</span> 버튼(네모에 위쪽 화살표)을 눌러요.</p>
+          <p class="sub">버튼이 안 보이면 화면을 살짝 위로 올리거나, 주소창 옆 <span class="k">⋯</span> 를 누른 뒤 <b>공유</b>를 눌러요.</p></li>
+        <li><h3>‘홈 화면에 추가’ 고르기</h3><p>메뉴를 아래로 내려 <b>홈 화면에 추가</b>를 눌러요.</p></li>
+        <li><h3>추가 누르기</h3><p>이름이 <b>암송 카드</b>인지 확인하고 오른쪽 위 <span class="k">추가</span>를 눌러요.</p></li>
+        <li><h3>완성</h3><p>홈 화면에 생긴 초록색 <b>암송 카드</b> 아이콘을 누르면 앱처럼 전체 화면으로 열려요.</p></li>
+      </ol>
+      <p class="tip">홈 화면 추가는 Safari에서 하는 것이 가장 확실해요. 크롬 앱을 쓴다면 공유 버튼 → <b>홈 화면에 추가</b>로도 할 수 있어요(iOS 16.4 이상).</p>
+    </article>
+
+    <article class="phone">
+      <h2>갤럭시 <span>삼성 인터넷 또는 크롬</span></h2>
+      <ol class="steps">
+        <li><h3>링크 열기</h3><p>카카오톡이나 문자로 받은 앱 주소를 눌러요.</p>
+          <p class="sub">카카오톡 안에서 열렸다면 오른쪽 아래(또는 위) <span class="k">⋮</span> 를 눌러 <b>다른 브라우저로 열기</b>를 골라요.</p></li>
+        <li><h3>메뉴 열기</h3>
+          <p><b>삼성 인터넷:</b> 화면 아래 오른쪽 <span class="k">≡</span> 메뉴를 눌러요.</p>
+          <p><b>크롬:</b> 화면 위 오른쪽 <span class="k">⋮</span> 메뉴를 눌러요.</p></li>
+        <li><h3>홈 화면에 추가 고르기</h3>
+          <p><b>삼성 인터넷:</b> <b>현재 페이지 추가</b> → <b>홈 화면</b></p>
+          <p><b>크롬:</b> <b>홈 화면에 추가</b> (‘설치’ 대신 <b>바로가기 만들기</b>를 고르면 돼요)</p></li>
+        <li><h3>추가 누르기</h3><p>이름이 <b>암송 카드</b>인지 확인하고 <span class="k">추가</span>를 눌러요. ‘자동으로 추가’ 창이 뜨면 한 번 더 <span class="k">추가</span>를 눌러요.</p></li>
+        <li><h3>완성</h3><p>홈 화면에 생긴 초록색 <b>암송 카드</b> 아이콘을 누르면 앱처럼 전체 화면으로 열려요.</p></li>
+      </ol>
+      <p class="tip">기종과 버전에 따라 메뉴 이름이 조금 다를 수 있어요. ‘홈 화면’이라는 말이 들어간 메뉴를 찾으면 돼요.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>이렇게 사용해요</h2>
+  <div class="use">
+    <div><h3>교재 고르기</h3><p>맨 위에서 어드벤처 1·2, 챌린지 1·2 중 하나를 눌러요.</p></div>
+    <div><h3>질문 고르기</h3><p>둘째 줄의 Q1~Q4를 눌러 주제 질문으로 이동해요.</p></div>
+    <div><h3>말씀 확인</h3><p>카드를 누르면 출처와 말씀이 나타나요. 다시 누르면 숨겨져요.</p></div>
+    <div><h3>넘기기</h3><p>다음·이전 버튼을 누르거나 카드를 옆으로 밀어요.</p></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>말씀을 처음부터 보고 싶어요</summary><p>아래쪽 <b>말씀 항상 보기</b>에 체크하면 카드를 누르지 않아도 말씀이 늘 보여요.</p></details>
+  <details><summary>앱을 닫았다 열면 어디서 시작하나요?</summary><p>마지막으로 보던 카드에서 이어서 시작해요. 기록은 각자 휴대폰에만 남아요.</p></details>
+  <details><summary>내용이 바뀌면 다시 설치해야 하나요?</summary><p>아니요. 아이콘을 열 때마다 최신 내용이 보여요.</p></details>
+  <details><summary>홈 화면 아이콘을 지우고 싶어요</summary><p>아이콘을 길게 누르고 <b>앱 제거</b>(아이폰) 또는 <b>홈 화면에서 삭제</b>(갤럭시)를 누르면 돼요.</p></details>
+  <details><summary>화면이 안 열려요</summary><p>인터넷(와이파이 또는 데이터)이 연결되어 있는지 확인해 주세요. 카카오톡 안에서 이상하게 보이면 Safari나 삼성 인터넷·크롬으로 열어 주세요.</p></details>
+</section>
+<script>
+{
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('url').href);b.textContent='복사했어요'}
+  catch(e){b.textContent='주소를 길게 눌러 복사하세요'}
+  setTimeout(()=>b.textContent='주소 복사',2500);
+});
+}
+</script>
+</body>
+</html>
