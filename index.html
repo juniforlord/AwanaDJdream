@@ -13,12 +13,12 @@
 <meta name="apple-mobile-web-app-title" content="암송 카드">
 <meta name="theme-color" content="#2d6a55">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, kind, for a child and a parent memorising together
    IDEA: a laminated memory-verse card from the study sheet
    PICTURE: one large card, answer on top, verse revealed by a tap
-   COLOUR and TYPE: warm paper, deep green ink, one gold accent; Noto Sans KR + Gowun Batang for scripture
+   COLOUR and TYPE: warm paper, deep green ink, one gold accent; Noto Sans KR throughout, scripture in gothic
    LAYOUT: sticky book/question menus on top, the card centred below, prev/next under it */
 :root{color-scheme:light dark;
 --bg:light-dark(#f3efe6,#141917);--card:light-dark(#fffdf8,#1e2522);--ink:light-dark(#1d2a26,#e8eee9);
@@ -47,7 +47,7 @@ h2 small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-b
 .ans{font-size:clamp(20px,5vw,25px);line-height:1.45;font-weight:700;margin:0;text-wrap:pretty;word-break:keep-all}
 .verses{display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--line);padding-top:16px;margin-top:auto}
 .v .ref{display:inline-block;font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px}
-.v p{margin:0;font-family:"Gowun Batang",serif;font-size:18px;line-height:1.75;word-break:keep-all}
+.v p{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:20px;line-height:1.7;word-break:keep-all}
 .hint{margin-top:auto;text-align:center;color:var(--mute);font-size:14px;border-top:1px dashed var(--line);padding-top:16px}
 .card.hide .verses{display:none}.card:not(.hide) .hint{display:none}
 .card.in{animation:in .22s ease-out}
